@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primotestgit - Landing Page & Git Simulator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                            950: '#0f0a1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Custom Scrollbar & Animations */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0a1c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e1f4d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 8s infinite ease-in-out;
+        }
+
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(124, 58, 237, 0.1));
+            padding: 1px;
+        }
+        .gradient-border-inner {
+            background: #130b24;
+            border-radius: calc(1rem - 1px);
+        }
+    </style>
+</head>
+<body class="bg-brand-950 text-slate-100 font-sans antialiased min-h-screen relative overflow-x-hidden">
+
+    <!-- Background Decorative Elements -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-600/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+    <div class="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-10 left-1/3 w-80 h-80 bg-violet-500/15 rounded-full blur-[100px] pointer-events-none animate-pulse-slow" style="animation-delay: 4s;"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-950/80 border-b border-brand-900/40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-brand-500 bg-clip-text text-transparent">Primotestgit</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#simulator" class="hover:text-white transition-colors">Simulatore</a>
+                <a href="#features" class="hover:text-white transition-colors">Caratteristiche</a>
+                <a href="#docs" class="hover:text-white transition-colors">Guida rapida</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full text-xs text-emerald-400 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Live Sandbox Online
+                </div>
+                <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-white text-brand-950 text-sm font-bold hover:bg-slate-200 transition-all duration-200 active:scale-95 shadow-md">
+                    Avvia Test
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-12 pb-24">
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-20">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-900/40 border border-brand-700/30 text-xs text-brand-100 font-medium mb-6">
+                <span class="bg-brand-500 text-white px-2 py-0.5 rounded-full font-bold uppercase text-[9px] tracking-wider">Nuovo</span>
+                Ambiente di Test Git Semplificato v1.0
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Il tuo primo test Git, <br>
+                <span class="bg-gradient-to-r from-brand-400 via-indigo-400 to-violet-500 bg-clip-text text-transparent">reso straordinario.</span>
+            </h1>
+            <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+                Benvenuto su <strong class="text-slate-200">Primotestgit</strong>. Questa è una pagina interattiva progettata per simulare in modo visivo, elegante e intuitivo l'esperienza di configurazione, commit e deployment di un progetto Git.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#simulator" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 font-bold hover:from-brand-500 hover:to-indigo-500 transition-all shadow-lg shadow-brand-600/20 hover:shadow-brand-600/30">
+                    Inizia il Git Test
+                </a>
+                <a href="#docs" class="px-8 py-4 rounded-xl bg-brand-900/20 border border-brand-800/60 font-medium text-slate-300 hover:bg-brand-900/40 hover:text-white transition-all">
+                    Scopri di più
+                </a>
+            </div>
+        </section>
+
+        <!-- Interactive Simulator Section -->
+        <section id="simulator" class="mb-28 scroll-mt-24">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-3">Simulatore Git Interattivo</h2>
+                <p class="text-slate-400">Scrivi un messaggio di commit personalizzato e avvia la pipeline per testare il flusso di deployment.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Control Panel (Left/Top) -->
+                <div class="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-brand-900/10 border border-brand-800/40 backdrop-blur-sm">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-8 h-8 rounded-lg bg-brand-500/20 flex items-center justify-center text-brand-400 font-bold text-sm">01</span>
+                            <h3 class="text-xl font-bold text-white">Configura il tuo commit</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Branch Corrente</label>
+                                <div class="flex items-center gap-2 bg-brand-950/60 border border-brand-900/80 px-4 py-3 rounded-xl text-sm font-mono text-brand-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7a2 2 0 114 0 2 2 0 01-4 0zm8 8a2 2 0 114 0 2 2 0 01-4 0z"></path>
+                                    </svg>
+                                    main
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="commitMessage" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Messaggio di Commit</label>
+                                <input type="text" id="commitMessage" value="feat: avvio iniziale della pagina di test" class="w-full bg-brand-950/60 border border-brand-900/80 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none px-4 py-3 rounded-xl text-sm font-mono text-slate-200 transition-all placeholder:text-slate-600" placeholder="Inserisci il messaggio...">
+                            </div>
+
+                            <div class="pt-2">
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Repository Remota</label>
+                                <p class="text-xs font-mono text-slate-500">https://github.com/utente/primotestgit.git</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-brand-900/40">
+                        <button onclick="runGitPipeline()" id="btnAction" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 text-white font-bold hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-500/15">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            Esegui Push & Deploy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation Visualizer (Right/Bottom) -->
+                <div class="lg:col-span-7 flex flex-col rounded-2xl bg-brand-950 border border-brand-900 overflow-hidden shadow-2xl">
+                    <!-- Top terminal bar -->
+                    <div class="bg-brand-900/30 px-4 py-3 border-b border-brand-900 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500">bash • live-output</span>
+                        <div class="w-4"></div>
+                    </div>
+
+                    <!-- Terminal Content -->
+                    <div class="p-6 font-mono text-xs sm:text-sm flex-1 min-h-[300px] flex flex-col justify-between text-slate-300">
+                        <div id="terminal-content" class="space-y-2">
+                            <p class="text-slate-500">// In attesa dell'avvio del test...</p>
+                            <p class="text-brand-400"># Clicca sul pulsante a sinistra per simulare la pipeline git.</p>
+                        </div>
+
+                        <!-- Pipeline visual tracker -->
+                        <div class="mt-8 pt-6 border-t border-brand-900/60">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Pipeline Status</p>
+                            <div class="grid grid-cols-3 gap-2 relative">
+                                <!-- Connection Lines -->
+                                <div class="absolute top-5 left-1/6 right-1/6 h-[2px] bg-brand-900/50 z-0">
+                                    <div id="pipeline-progress" class="h-full bg-brand-500 w-0 transition-all duration-[3000ms]"></div>
+                                </div>
+
+                                <!-- Node 1 -->
+                                <div class="relative z-10 flex flex-col items-center text-center">
+                                    <div id="node-1" class="w-10 h-10 rounded-full bg-brand-900/50 border border-brand-800 flex items-center justify-center transition-all duration-300">
+                                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[10px] sm:text-xs font-semibold mt-2 text-slate-400">1. Commit</span>
+                                </div>
+
+                                <!-- Node 2 -->
+                                <div class="relative z-10 flex flex-col items-center text-center">
+                                    <div id="node-2" class="w-10 h-10 rounded-full bg-brand-900/50 border border-brand-800 flex items-center justify-center transition-all duration-300">
+                                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[10px] sm:text-xs font-semibold mt-2 text-slate-400">2. Push</span>
+                                </div>
+
+                                <!-- Node 3 -->
+                                <div class="relative z-10 flex flex-col items-center text-center">
+                                    <div id="node-3" class="w-10 h-10 rounded-full bg-brand-900/50 border border-brand-800 flex items-center justify-center transition-all duration-300">
+                                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[10px] sm:text-xs font-semibold mt-2 text-slate-400">3. Deployed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="mb-28 scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Perché scegliere questo approccio?</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Una combinazione di semplicità visiva e architettura moderna per facilitare i primi passi del deploy.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="gradient-border p-[1px] group">
+                    <div class="gradient-border-inner p-8 h-full flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400 mb-6 border border-brand-500/20">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Velocità di Deploy</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">I tuoi aggiornamenti raggiungono la rete globale in pochi millisecondi grazie a una pipeline snella.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="gradient-border p-[1px] group">
+                    <div class="gradient-border-inner p-8 h-full flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center text-violet-400 mb-6 border border-violet-500/20">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Sicurezza Integrata</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Crittografia end-to-end e credenziali sicure per proteggere i tuoi archivi in ogni scenario.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="gradient-border p-[1px] group">
+                    <div class="gradient-border-inner p-8 h-full flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-6 border border-indigo-500/20">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Analytics e Controllo</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Traccia ogni singola release e ricevi feedback dettagliati sulle performance in tempo reale.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentation Quick Guide -->
+        <section id="docs" class="scroll-mt-24 max-w-4xl mx-auto p-8 rounded-2xl bg-brand-900/10 border border-brand-800/40 backdrop-blur-sm">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                Guida Rapida: Come Usare Git nel Terminale Reale
+            </h2>
+            <p class="text-slate-400 text-sm mb-6">Se desideri ricreare questo test sulla tua macchina locale, copia e incolla i seguenti comandi standard nel tuo terminale:</p>
+            
+            <div class="space-y-4">
+                <div class="bg-brand-950 p-4 rounded-xl border border-brand-900/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">1. Inizializzazione Repository</span>
+                        <button onclick="copyCommand('git init')" class="text-xs text-brand-400 hover:underline">Copia</button>
+                    </div>
+                    <code class="text-xs sm:text-sm font-mono text-brand-300 block">git init</code>
+                </div>
+
+                <div class="bg-brand-950 p-4 rounded-xl border border-brand-900/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">2. Aggiungi file ed esegui Commit</span>
+                        <button onclick="copyCommand('git add . && git commit -m &quot;feat: primo test&quot;')" class="text-xs text-brand-400 hover:underline">Copia</button>
+                    </div>
+                    <code class="text-xs sm:text-sm font-mono text-brand-300 block">git add . <br>git commit -m "feat: primo test"</code>
+                </div>
+
+                <div class="bg-brand-950 p-4 rounded-xl border border-brand-900/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">3. Aggiungi Remoto e Push</span>
+                        <button onclick="copyCommand('git remote add origin https://github.com/utente/primotestgit.git && git push -u origin main')" class="text-xs text-brand-400 hover:underline">Copia</button>
+                    </div>
+                    <code class="text-xs sm:text-sm font-mono text-brand-300 block">git remote add origin https://github.com/utente/primotestgit.git<br>git push -u origin main</code>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-brand-900/40 bg-brand-950 py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-brand-500/20 flex items-center justify-center text-brand-400 font-bold text-xs">P</div>
+                <span class="text-sm font-bold tracking-tight text-white">Primotestgit</span>
+            </div>
+            <p class="text-xs text-slate-500">© 2024 Primotestgit. Tutti i diritti riservati. Progettato con precisione.</p>
+            <div class="flex items-center gap-4 text-xs text-slate-400">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Termini</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+    <!-- JavaScript logic -->
+    <script>
+        function copyCommand(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("Comando copiato negli appunti!", "success");
+            }).catch(err => {
+                showToast("Errore nella copia del testo", "error");
+            });
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === "success" ? "bg-emerald-950/90 border-emerald-500/40" : "bg-rose-950/90 border-rose-500/40";
+            const textColor = type === "success" ? "text-emerald-300" : "text-rose-300";
+            
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border ${bgColor} ${textColor} text-sm shadow-xl backdrop-blur-md transition-all duration-300 opacity-0 translate-y-2`;
+            
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation frame
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+            
+            // Auto remove after 3s
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function runGitPipeline() {
+            const btn = document.getElementById('btnAction');
+            const input = document.getElementById('commitMessage');
+            const terminal = document.getElementById('terminal-content');
+            
+            const commitMessage = input.value.trim() || "feat: commit di test rapido";
+            
+            // Reset nodes visual status
+            resetPipeline();
+            
+            // Disable button
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            
+            // Clear terminal & start printing simulation
+            terminal.innerHTML = `<p class="text-brand-400">$ git status</p>`;
+            
+            let timeline = [
+                {
+                    delay: 800,
+                    text: `Modifiche rilevate in 3 file.<br><span class="text-slate-500">In attesa di aggiunta all'area di stage...</span>`,
+                    action: () => {}
+                },
+                {
+                    delay: 1800,
+                    text: `<p class="text-brand-400">$ git add .</p>`,
+                    action: () => {}
+                },
+                {
+                    delay: 2800,
+                    text: `<p class="text-brand-400">$ git commit -m "${commitMessage}"</p>
+                           <span class="text-emerald-400">[main a3f92b1] ${commitMessage}</span><br>
+                           <span class="text-slate-400"> 3 file modificati, 28 inserimenti(+)</span>`,
+                    action: () => {
+                        activateNode(1);
+                    }
+                },
+                {
+                    delay: 4500,
+                    text: `<p class="text-brand-400">$ git push origin main</p>
+                           <span class="text-slate-400">Compressione degli oggetti in corso: 100% (3/3), fatto.</span><br>
+                           <span class="text-slate-400">Scrittura degli oggetti: 100% (3/3), 430 bytes | 430.00 KiB/s, fatto.</span><br>
+                           <span class="text-brand-400">To https://github.com/utente/primotestgit.git</span><br>
+                           <span class="text-brand-400"> * [new branch]      main -> main</span>`,
+                    action: () => {
+                        activateNode(2);
+                        document.getElementById('pipeline-progress').style.width = '50%';
+                    }
+                },
+                {
+                    delay: 6500,
+                    text: `<span class="text-indigo-400">▶ Webhook ricevuto da Vercel Cloud Build Service...</span><br>
+                           <span class="text-slate-500">Clonazione repository... completato.</span><br>
+                           <span class="text-slate-500">Ottimizzazione degli asset statici... completato.</span><br>
+                           <span class="text-emerald-400">✔ Distribuzione completata con successo all'indirizzo di produzione!</span>`,
+                    action: () => {
+                        activateNode(3);
+                        document.getElementById('pipeline-progress').style.width = '100%';
+                        showToast("Deployment completato con successo!", "success");
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    }
+                }
+            ];
+
+            timeline.forEach(step => {
+                setTimeout(() => {
+                    const line = document.createElement('div');
+                    line.className = "mt-2 pt-2 border-t border-brand-900/30";
+                    line.innerHTML = step.text;
+                    terminal.appendChild(line);
+                    terminal.scrollTop = terminal.scrollHeight;
+                    step.action();
+                }, step.delay);
+            });
+        }
+
+        function activateNode(id) {
+            const node = document.getElementById(`node-${id}`);
+            node.classList.remove('bg-brand-900/50', 'border-brand-800');
+            node.classList.add('bg-brand-500', 'border-brand-300', 'shadow-lg', 'shadow-brand-500/50', 'text-white');
+            const svg = node.querySelector('svg');
+            if (svg) svg.classList.replace('text-slate-400', 'text-white');
+        }
+
+        function resetPipeline() {
+            document.getElementById('pipeline-progress').style.width = '0%';
+            [1, 2, 3].forEach(id => {
+                const node = document.getElementById(`node-${id}`);
+                node.className = "w-10 h-10 rounded-full bg-brand-900/50 border border-brand-800 flex items-center justify-center transition-all duration-300";
+                const svg = node.querySelector('svg');
+                if (svg) svg.className = "w-4 h-4 text-slate-400";
+            });
+        }
+    </script>
+</body>
+</html>
